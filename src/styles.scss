@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+$color-primary: #1A8FE3; // azul principal
+$color-bg:      #F7FAFC; // fondo
+$color-surface: #FFFFFF; // tarjetas / cajas
+$color-text:    #0F172A; // texto principal
+$color-muted:   #64748B; // texto secundario
+$color-border:  #E2E8F0; // bordes suaves
+
+html { font-size: 16px; }
+body { background: $color-bg; color: $color-text; font-weight: 400; line-height: 1.5; box-sizing: border-box; margin: 0; padding: 0; }
+.card { background: $color-surface; border: 1px solid $color-border; }
+.btn-primary { background: $color-primary; color: #fff; }
+.small { color: $color-muted; }
+
+ html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }

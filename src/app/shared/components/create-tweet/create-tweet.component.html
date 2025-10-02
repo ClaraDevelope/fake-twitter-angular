@@ -1,0 +1,76 @@
+<form class="tw-compose" aria-label="Publicar un post">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <symbol id="ic-image" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5C3.9 3 3 3.9 3 5v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2zM8.5 7A1.5 1.5 0 1 1 7 8.5 1.5 1.5 0 0 1 8.5 7zm-3 12 4.5-6 3.5 4.5 2.5-3L21 19z"/></symbol>
+    <symbol id="ic-gif" viewBox="0 0 24 24"><path d="M3 7h18v10H3z" fill="none" stroke="currentColor" stroke-width="2"/><text x="6" y="15" font-size="8" font-family="system-ui, sans-serif">GIF</text></symbol>
+    <symbol id="ic-poll" viewBox="0 0 24 24"><path d="M7 13h2V7H7v6zm4 4h2V7h-2v10zm4-3h2V7h-2v7z"/></symbol>
+    <symbol id="ic-emoji" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2zm-4 7a1.5 1.5 0 1 1 1.5 1.5A1.5 1.5 0 0 1 8 9zm8 0a1.5 1.5 0 1 1-1.5 1.5A1.5 1.5 0 0 1 16 9zm-8.5 5a5.5 5.5 0 0 0 9 0" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ic-schedule" viewBox="0 0 24 24"><path d="M12 8v5l3 1M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ic-location" viewBox="0 0 24 24"><path d="M12 22s7-7.58 7-12a7 7 0 0 0-14 0c0 4.42 7 12 7 12zM12 10a2 2 0 1 0-2-2 2 2 0 0 0 2 2z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ic-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  </svg>
+
+  <div class="tw-compose__body">
+    <img class="tw-compose__avatar" src="usuario.jpg" alt="" />
+    <div class="tw-compose__main">
+
+      <button type="button" class="tw-audience" aria-haspopup="listbox" aria-expanded="false">
+        <svg class="tw-icon" aria-hidden="true"><use href="#ic-world"/></svg>
+        <span>Público</span>
+      </button>
+
+      <label class="tw-editor">
+        <span class="sr-only">¿Qué está pasando?</span>
+        <textarea
+          name="content"
+          rows="3"
+          maxlength="280"
+          placeholder="¿Qué está pasando?"
+          aria-label="Escribe tu post"
+          required
+          #createTweetTextarea
+        ></textarea>
+      </label>
+
+      <button type="button" class="tw-replies" aria-haspopup="listbox" aria-expanded="false">
+        <svg class="tw-icon" aria-hidden="true"><use href="#ic-world"/></svg>
+        <span>Cualquiera puede responder</span>
+      </button>
+
+      <div class="tw-actions">
+        <div class="tw-tools" role="toolbar" aria-label="Herramientas de publicación">
+          <button type="button" class="tw-tool" title="Añadir imagen">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-image"/></svg>
+            <span class="sr-only">Añadir imagen</span>
+          </button>
+          <button type="button" class="tw-tool" title="Añadir GIF">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-gif"/></svg>
+            <span class="sr-only">Añadir GIF</span>
+          </button>
+          <button type="button" class="tw-tool" title="Crear encuesta">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-poll"/></svg>
+            <span class="sr-only">Crear encuesta</span>
+          </button>
+          <button type="button" class="tw-tool" title="Añadir emoji">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-emoji"/></svg>
+            <span class="sr-only">Añadir emoji</span>
+          </button>
+          <button type="button" class="tw-tool" title="Programar">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-schedule"/></svg>
+            <span class="sr-only">Programar</span>
+          </button>
+          <button type="button" class="tw-tool" title="Añadir ubicación">
+            <svg class="tw-icon" aria-hidden="true"><use href="#ic-location"/></svg>
+            <span class="sr-only">Añadir ubicación</span>
+          </button>
+        </div>
+
+        <div class="tw-meta">
+          <output class="tw-counter" aria-live="polite">0/280</output>
+          <button type="submit" class="tw-submit" (click)="create(createTweetTextarea)">Publicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<span class="sr-only" id="sr-hint">Pulsa Tab para navegar por los controles</span>

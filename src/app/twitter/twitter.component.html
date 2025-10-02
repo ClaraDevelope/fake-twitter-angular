@@ -1,0 +1,17 @@
+<app-create-tweet (createTweet)="addTweet($event)"></app-create-tweet>
+<div class="container" *ngIf="tweets.length > 0; else noTweets">
+<app-tweet
+  *ngFor="let tweet of tweets"
+  [user]="tweet.user"
+  [content]="tweet.content"
+  [date]="tweet.date"
+  [isLiked]="tweet.isLiked"
+  (isLikeChange)="tweet.isLiked = $event; persistTweets()"
+  >
+  
+</app-tweet>
+</div>
+
+<ng-template #noTweets>
+  <p class="no-tweets">No hay posts disponibles por el momento. ¡Prueba a añadir uno!</p>
+</ng-template>
